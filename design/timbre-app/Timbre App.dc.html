@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="stylesheet" href="_ds/organic-e4d94f48-795f-405c-90b0-246aa0c22659/styles.css"><script src="_ds/organic-e4d94f48-795f-405c-90b0-246aa0c22659/_ds_bundle.js"></script><style>body{margin:0;background:#e7dcc8;font-family:var(--font-body)}.dv-turn{padding:44px 48px 36px;border-bottom:1px solid rgba(0,0,0,.08)}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 22px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#201e1d;color:#f5ead8;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 var(--font-body);color:#201e1d}.dv-opts{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.09);color:#201e1d;border-radius:5px;text-decoration:none}.dv-olabel{display:block;font:400 11.5px/1.45 var(--font-body);color:rgba(32,30,29,.6);max-width:360px}.dv-olabel .dv-oid{margin-right:8px;vertical-align:baseline}.dv-opt:target .dv-oid{background:#c67139;color:#fff}.dv-next{margin:26px 0 0;font:12px/1.6 var(--font-body);color:rgba(32,30,29,.55)}.ph{width:360px;height:740px;border-radius:44px;background:#201e1d;padding:9px;box-shadow:0 18px 44px rgba(46,43,37,.28)}.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--color-bg);position:relative;display:flex;flex-direction:column}.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 12px var(--font-body);color:var(--color-text)}.bd{flex:1;overflow:hidden;padding:0 18px}.tabs{flex:none;height:66px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;border-top:1px solid var(--color-divider);background:var(--color-neutral-100)}.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 9.5px var(--font-body);color:var(--color-neutral-600);text-align:center;padding:0 2px}.tab.on{color:var(--color-accent-700)}.tab svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round}</style></helmet>
+
+<section class="dv-turn" id="t7">
+<div class="dv-thd"><a class="dv-tid" href="#t7">7</a><span class="dv-tname">Votação final — visual de <a class="dv-oid" href="#4a">4a</a> com as tabs Ouvir / Ordenar de <a class="dv-oid" href="#4b">4b</a></span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="7a">
+<div class="dv-olabel"><a class="dv-oid" href="#7a">7a</a>Um ecrã, dois momentos: <b>Ouvir</b> abre o player e a adivinha; <b>Ordenar</b> arrasta a pilha. A ordem é a mesma nas duas tabs <b>(experimenta)</b></div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>21:06</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 11px">
+<div style="font:400 22px/1.08 var(--font-heading)">Jornada 3 · Guilty Pleasure</div>
+<div style="font-size:11px;color:var(--color-neutral-700);margin:2px 0 9px">5 músicas · o topo leva 5 pontos, o fundo leva 1</div>
+<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-neutral-200)">
+<button onClick="{{ on7Ouvir }}" style="flex:1;min-height:38px;border:0;border-radius:999px;background:{{ seg7OuvirBg }};color:{{ seg7OuvirFg }};font:600 12.5px var(--font-body);cursor:pointer">1 · Ouvir</button>
+<button onClick="{{ on7Ordenar }}" style="flex:1;min-height:38px;border:0;border-radius:999px;background:{{ seg7OrdBg }};color:{{ seg7OrdFg }};font:600 12.5px var(--font-body);cursor:pointer">2 · Ordenar</button>
+</div>
+</div>
+<div class="bd" style="overflow-y:auto">
+<sc-if value="{{ passo7Ouvir }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+<sc-for list="{{ pilha4 }}" as="t" hint-placeholder-count="5">
+<div style="border-radius:var(--radius-md);background:{{ t.bg }};box-shadow:{{ t.sh }};border:1px solid var(--color-divider);overflow:hidden">
+<button onClick="{{ t.onToggle }}" style="width:100%;display:flex;align-items:center;gap:11px;padding:0 14px;min-height:70px;background:transparent;border:0;cursor:pointer;text-align:left">
+<span style="width:38px;height:38px;flex:none;border-radius:999px;background:var(--color-neutral-300);color:var(--color-neutral-800);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"></path></svg></span>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:7px">
+<span style="font:600 10px ui-monospace,monospace;color:var(--color-accent-700);background:var(--color-accent-200);padding:2px 7px;border-radius:999px">#0{{ t.num }}</span>
+<span style="font:600 12.5px var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span>
+</div>
+<div style="font-size:11px;color:var(--color-neutral-600);margin-top:3px">{{ t.artist }}</div>
+</div>
+<span style="font:600 10.5px var(--font-body);padding:4px 10px;border-radius:999px;background:{{ t.guessBg }};color:{{ t.guessFg }};white-space:nowrap">{{ t.guess }}</span>
+</button>
+<sc-if value="{{ t.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 14px 13px">
+<div style="aspect-ratio:16/9;border-radius:var(--radius-sm);background:var(--color-neutral-300);display:flex;align-items:center;justify-content:center;margin-bottom:11px">
+<span style="width:46px;height:46px;border-radius:999px;background:var(--color-neutral-100);color:var(--color-neutral-800);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"></path></svg></span>
+</div>
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:7px">Quem submeteu esta?</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ t.people }}" as="p" hint-placeholder-count="5">
+<button onClick="{{ p.onPick }}" style="min-height:36px;padding:0 13px;border-radius:999px;border:1px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font:600 11.5px var(--font-body);cursor:pointer">{{ p.nick }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<button onClick="{{ on7Ordenar }}" style="width:100%;min-height:50px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font:400 16px var(--font-heading);cursor:pointer;margin-bottom:18px">Já ouvi tudo · ordenar</button>
+</sc-if>
+<sc-if value="{{ passo7Ordenar }}" hint-placeholder-val="{{ false }}">
+<div ref="{{ ref7 }}" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;touch-action:none">
+<sc-for list="{{ pilha4 }}" as="t" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:11px;height:72px;padding:0 12px;border-radius:var(--radius-md);background:{{ t.bg }};box-shadow:{{ t.sh }};border:1px solid var(--color-divider)">
+<div style="width:42px;height:42px;flex:none;border-radius:999px;background:var(--color-accent);color:var(--color-bg);display:flex;flex-direction:column;align-items:center;justify-content:center">
+<span style="font:400 17px/1 var(--font-heading)">{{ t.pts }}</span><span style="font:700 7px var(--font-body);letter-spacing:.08em">PTS</span>
+</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:7px">
+<span style="font:600 10px ui-monospace,monospace;color:var(--color-accent-700);background:var(--color-accent-200);padding:2px 7px;border-radius:999px">#0{{ t.num }}</span>
+<span style="font:600 12.5px var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span>
+</div>
+<div style="font-size:11px;color:var(--color-neutral-600);margin-top:3px">{{ t.artist }}</div>
+</div>
+<div onPointerDown="{{ t.onGrab7 }}" style="width:42px;height:58px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:grab;border-radius:var(--radius-sm)" style-hover="background:var(--color-neutral-200)">
+<span style="width:17px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span><span style="width:17px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span><span style="width:17px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--radius-md);background:var(--color-accent-2-200);color:var(--color-accent-2-900);font-size:11.5px;margin-bottom:12px">
+<span style="width:24px;height:24px;flex:none;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-accent-2-100);display:flex;align-items:center;justify-content:center;font:700 13px var(--font-body)">i</span>
+Ninguém vê a tua ordem nem as adivinhas até à revelação.
+</div>
+<button style="width:100%;min-height:50px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font:400 16px var(--font-heading);cursor:pointer;margin-bottom:18px">Entregar voto</button>
+</sc-if>
+</div>
+</div></div>
+</div>
+
+</div>
+<p class="dv-next">Experimenta: “marca as músicas já ouvidas com um visto” · “deixa arrastar também na tab Ouvir” · “monta o protótipo clicável com <a class="dv-oid" href="#5a">5a</a> + <a class="dv-oid" href="#7a">7a</a> + <a class="dv-oid" href="#6a">6a</a>”</p>
+</section>
+
+<section class="dv-turn" id="t6">
+<div class="dv-thd"><a class="dv-tid" href="#t6">6</a><span class="dv-tname"><a class="dv-oid" href="#2b">2b</a> + <a class="dv-oid" href="#2c">2c</a> num só ecrã com duas tabs — dentro do tab “O que é isto?”</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="6a">
+<div class="dv-olabel"><a class="dv-oid" href="#6a">6a</a>Um ecrã, duas tabs: <b>Regras</b> e <b>Termos</b> · o aceitar só aparece na tab dos termos <b>(troca de tab)</b></div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>21:20</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 11px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">
+<div><div style="font:400 25px/1.05 var(--font-heading)">O que é isto?</div><div style="font-size:11px;color:var(--color-neutral-700);margin-top:3px">Atualizado a 12 set 2026 · v1.0</div></div>
+<span style="width:38px;height:38px;border-radius:999px;background:var(--color-accent-300);display:flex;align-items:center;justify-content:center;font:400 14px var(--font-heading);color:var(--color-accent-800)">LS</span>
+</div>
+<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-neutral-200)">
+<button onClick="{{ onDocRegras }}" style="flex:1;min-height:38px;border:0;border-radius:999px;background:{{ tabRegrasBg }};color:{{ tabRegrasFg }};font:600 12.5px var(--font-body);cursor:pointer">Regras do jogo</button>
+<button onClick="{{ onDocTermos }}" style="flex:1;min-height:38px;border:0;border-radius:999px;background:{{ tabTermosBg }};color:{{ tabTermosFg }};font:600 12.5px var(--font-body);cursor:pointer">Termos</button>
+</div>
+</div>
+<div class="bd" style="overflow-y:auto">
+<sc-if value="{{ docRegras }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:12px;line-height:1.5;color:var(--color-neutral-800);margin-bottom:12px">Submissões cegas, votação por ordenação, revelação. Esta é a fonte oficial das regras.</div>
+<div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
+<sc-for list="{{ regras }}" as="r" hint-placeholder-count="13">
+<div style="border-radius:var(--radius-md);background:{{ r.bg }};border:1px solid var(--color-divider);overflow:hidden">
+<button onClick="{{ r.onToggle }}" style="width:100%;min-height:50px;display:flex;align-items:center;gap:11px;padding:9px 14px;background:transparent;border:0;cursor:pointer;text-align:left" style-hover="background:var(--color-neutral-200)">
+<span style="width:25px;height:25px;flex:none;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);display:flex;align-items:center;justify-content:center;font:600 10.5px ui-monospace,monospace">{{ r.n }}</span>
+<span style="flex:1;font:600 12.5px var(--font-body);color:var(--color-text)">{{ r.t }}</span>
+<span style="font:400 18px var(--font-heading);color:var(--color-accent-700);width:14px;text-align:center">{{ r.caret }}</span>
+</button>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ r.body }}" as="line" hint-placeholder-count="3">
+<div style="display:flex;gap:9px;font-size:12px;line-height:1.5;color:var(--color-neutral-800)">
+<span style="width:6px;height:6px;flex:none;border-radius:999px;background:var(--color-accent-2-600);margin-top:6px;display:block"></span><span>{{ line }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ docTermos }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:12px;line-height:1.5;color:var(--color-neutral-800);margin-bottom:12px">Jogo entre amigos, sem fins comerciais. Aceitaste a versão v1.0 no primeiro login.</div>
+<div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px">
+<sc-for list="{{ termos }}" as="r" hint-placeholder-count="9">
+<div style="border-radius:var(--radius-md);background:{{ r.bg }};border:1px solid var(--color-divider);overflow:hidden">
+<button onClick="{{ r.onToggle }}" style="width:100%;min-height:50px;display:flex;align-items:center;gap:11px;padding:9px 14px;background:transparent;border:0;cursor:pointer;text-align:left" style-hover="background:var(--color-neutral-200)">
+<span style="width:25px;height:25px;flex:none;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900);display:flex;align-items:center;justify-content:center;font:600 10.5px ui-monospace,monospace">{{ r.n }}</span>
+<span style="flex:1;font:600 12.5px var(--font-body);color:var(--color-text)">{{ r.t }}</span>
+<span style="font:400 18px var(--font-heading);color:var(--color-accent-2-800);width:14px;text-align:center">{{ r.caret }}</span>
+</button>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ r.body }}" as="line" hint-placeholder-count="3">
+<div style="display:flex;gap:9px;font-size:12px;line-height:1.5;color:var(--color-neutral-800)">
+<span style="width:6px;height:6px;flex:none;border-radius:999px;background:var(--color-accent-500);margin-top:6px;display:block"></span><span>{{ line }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--radius-md);background:var(--color-accent-2-200);color:var(--color-accent-2-900);font-size:11.5px;margin-bottom:16px">
+<span style="width:24px;height:24px;flex:none;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-accent-2-100);display:flex;align-items:center;justify-content:center;font:700 13px var(--font-body)">✓</span>
+Aceite a 12 set 2026. Podes pedir exportação ou apagamento da conta a qualquer momento.
+</div>
+</sc-if>
+</div>
+<div class="tabs"><div class="tab"><svg viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path></svg>Casa</div><div class="tab"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Salas</div><div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle></svg>Biblioteca</div><div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"></path><path d="M12 17.5h.01"></path></svg>O que é isto?</div></div>
+</div></div>
+</div>
+
+</div>
+<p class="dv-next">Experimenta: “se era <a class="dv-oid" href="#5a">5a</a> + <a class="dv-oid" href="#2b">2b</a> que querias juntar, diz e faço” · “põe uma pesquisa no topo das regras” · “monta o protótipo clicável com <a class="dv-oid" href="#5a">5a</a> + <a class="dv-oid" href="#4a">4a</a> + <a class="dv-oid" href="#6a">6a</a>”</p>
+</section>
+
+<section class="dv-turn" id="t5">
+<div class="dv-thd"><a class="dv-tid" href="#t5">5</a><span class="dv-tname">Principal final (lista/cartões, filtros e “+”) · primeiro login com termos · tab “O que é isto?”</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="5a">
+<div class="dv-olabel"><a class="dv-oid" href="#5a">5a</a>Principal · filtros + segmentado lista/cartões + “+” flutuante <b>(experimenta os três)</b></div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>21:03</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 10px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">
+<div><div style="font:400 24px/1.05 var(--font-heading)">Os teus grupos</div><div style="font-size:11px;color:var(--color-neutral-700)">Luís · 2 precisam de ti</div></div>
+<div style="display:flex;align-items:center;gap:9px">
+<span style="width:38px;height:38px;border-radius:999px;background:var(--color-neutral-200);display:flex;align-items:center;justify-content:center;color:var(--color-neutral-700)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.34-4.34"></path></svg></span>
+<span style="width:38px;height:38px;border-radius:999px;background:var(--color-accent-300);display:flex;align-items:center;justify-content:center;font:400 14px var(--font-heading);color:var(--color-accent-800)">LS</span>
+</div>
+</div>
+<div style="display:flex;gap:6px;margin-bottom:9px">
+<sc-for list="{{ filtros }}" as="f" hint-placeholder-count="3">
+<button onClick="{{ f.onPick }}" style="min-height:32px;padding:0 12px;border:0;border-radius:999px;background:{{ f.bg }};color:{{ f.fg }};font:600 11px var(--font-body);cursor:pointer">{{ f.label }}</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-neutral-200)">
+<button onClick="{{ onLista }}" style="flex:1;min-height:36px;border:0;border-radius:999px;background:{{ segListaBg }};color:{{ segListaFg }};font:600 12px var(--font-body);cursor:pointer">Lista compacta</button>
+<button onClick="{{ onCartoes }}" style="flex:1;min-height:36px;border:0;border-radius:999px;background:{{ segCartoesBg }};color:{{ segCartoesFg }};font:600 12px var(--font-body);cursor:pointer">Cartões</button>
+</div>
+</div>
+<div class="bd" style="overflow-y:auto;padding:0">
+<sc-if value="{{ modoLista }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ listaFiltrada }}" as="r" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 18px;min-height:64px;border-bottom:1px solid var(--color-divider);cursor:pointer" style-hover="background:var(--color-neutral-100)">
+<span style="width:42px;height:42px;flex:none;border-radius:999px;background:{{ r.av }};color:{{ r.avFg }};display:flex;align-items:center;justify-content:center;font:400 16px var(--font-heading)">{{ r.ini }}</span>
+<div style="flex:1;min-width:0">
+<div style="font-family:var(--font-body);font-size:13px;font-weight:{{ r.nameW }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</div>
+<div style="font-size:11px;color:{{ r.lineC }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px">{{ r.line }}</div>
+</div>
+<div style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:34px">
+<span style="font:600 10px var(--font-body);color:{{ r.timeC }}">{{ r.time }}</span>
+<span style="min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:{{ r.badgeBg }};color:{{ r.badgeFg }};display:flex;align-items:center;justify-content:center;font:700 10px var(--font-body)">{{ r.badge }}</span>
+</div>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{ modoCartoes }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;padding:12px 18px 18px">
+<sc-for list="{{ gruposFiltrados }}" as="c" hint-placeholder-count="3">
+<div style="border-radius:var(--radius-lg);padding:15px 16px;background:{{ c.bg }};border:1px solid {{ c.bd }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<span style="display:inline-flex;align-items:center;gap:6px;font:700 10px var(--font-body);text-transform:uppercase;letter-spacing:.08em;color:var(--color-accent-800);background:var(--color-accent-200);border-radius:999px;padding:4px 10px">{{ c.chip }}</span>
+<span style="font:600 10.5px ui-monospace,monospace;color:var(--color-neutral-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</span>
+</div>
+<div style="font:400 19px var(--font-heading);margin:9px 0 3px;line-height:1.1">{{ c.title }}</div>
+<div style="font-size:11.5px;color:var(--color-neutral-700)">{{ c.sub }}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:11px">
+<span style="font-size:11px;color:var(--color-neutral-600)">{{ c.members }}</span>
+<span style="font:600 12px var(--font-body);color:var(--color-accent-700)">{{ c.cta }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div style="position:absolute;right:18px;bottom:82px;width:56px;height:56px;border-radius:999px;background:var(--color-accent);color:var(--color-bg);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></div>
+<div class="tabs"><div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path></svg>Casa</div><div class="tab"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Salas</div><div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle></svg>Biblioteca</div><div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"></path><path d="M12 17.5h.01"></path></svg>O que é isto?</div></div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="5b">
+<div class="dv-olabel"><a class="dv-oid" href="#5b">5b</a>Primeiro login · portão de termos antes da primeira jornada, regras a um toque <b>(toca no aceitar)</b></div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>20:58</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div class="bd" style="overflow-y:auto">
+<div style="display:flex;gap:5px;margin:4px 0 16px">
+<span style="flex:1;height:4px;border-radius:999px;background:var(--color-accent);display:block"></span><span style="flex:1;height:4px;border-radius:999px;background:var(--color-accent);display:block"></span><span style="flex:1;height:4px;border-radius:999px;background:var(--color-neutral-300);display:block"></span>
+</div>
+<div style="font:700 10px var(--font-body);text-transform:uppercase;letter-spacing:.1em;color:var(--color-neutral-600)">Passo 2 de 3 · antes de jogar</div>
+<div style="font:400 29px/1.05 var(--font-heading);margin:8px 0 6px">Olá, Luís</div>
+<div style="font-size:12.5px;line-height:1.55;color:var(--color-neutral-800);margin-bottom:15px">Submissões cegas de música entre amigos. Antes da primeira jornada, aceita os termos — em três pontos:</div>
+<div style="display:flex;flex-direction:column;gap:9px;margin-bottom:15px">
+<div style="display:flex;gap:11px;padding:13px 14px;border-radius:var(--radius-md);background:var(--color-neutral-100);border:1px solid var(--color-divider)">
+<span style="width:28px;height:28px;flex:none;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span>
+<div style="font-size:11.5px;line-height:1.5"><b>Links, não ficheiros.</b> Partilhas links do YouTube ou Spotify; o Timbre não aloja música.</div>
+</div>
+<div style="display:flex;gap:11px;padding:13px 14px;border-radius:var(--radius-md);background:var(--color-neutral-100);border:1px solid var(--color-divider)">
+<span style="width:28px;height:28px;flex:none;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V7z"></path></svg></span>
+<div style="font-size:11.5px;line-height:1.5"><b>Dados só para o jogo.</b> Email, alcunha, votos e adivinhações. Sem publicidade nem venda de dados.</div>
+</div>
+<div style="display:flex;gap:11px;padding:13px 14px;border-radius:var(--radius-md);background:var(--color-neutral-100);border:1px solid var(--color-divider)">
+<span style="width:28px;height:28px;flex:none;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg></span>
+<div style="font-size:11.5px;line-height:1.5"><b>Fair-play.</b> Sem conluios nem contas múltiplas. Quem submete, vota.</div>
+</div>
+</div>
+<div style="display:flex;gap:9px;margin-bottom:14px">
+<button style="flex:1;min-height:44px;border:1px solid var(--color-divider);border-radius:999px;background:transparent;color:var(--color-text);font:600 12px var(--font-body);cursor:pointer" style-hover="background:var(--color-neutral-200)">Termos completos</button>
+<button style="flex:1;min-height:44px;border:1px solid var(--color-divider);border-radius:999px;background:transparent;color:var(--color-text);font:600 12px var(--font-body);cursor:pointer" style-hover="background:var(--color-neutral-200)">Regras do jogo</button>
+</div>
+</div>
+<div style="flex:none;padding:12px 18px 18px;border-top:1px solid var(--color-divider);background:var(--color-surface)">
+<button onClick="{{ onAceitar5 }}" style="width:100%;min-height:46px;display:flex;align-items:center;gap:11px;background:transparent;border:0;cursor:pointer;text-align:left;padding:0">
+<span style="width:26px;height:26px;flex:none;border-radius:8px;border:2px solid var(--color-accent-2-600);background:{{ aceito5Bg }};color:{{ aceito5Fg }};display:flex;align-items:center;justify-content:center;font:700 14px var(--font-body)">✓</span>
+<span style="flex:1;font-size:12px;line-height:1.4">Aceito os termos, as regras e o tratamento dos meus dados.</span>
+</button>
+<button style="width:100%;min-height:50px;border:0;border-radius:999px;background:{{ aceito5BtnBg }};color:{{ aceito5BtnFg }};font:400 16px var(--font-heading);cursor:pointer;margin-top:10px">Entrar no Timbre</button>
+<div style="text-align:center;font-size:10.5px;color:var(--color-neutral-600);margin-top:9px">Pedimos isto uma única vez. Fica sempre no tab “O que é isto?”.</div>
+</div>
+</div></div>
+</div>
+
+</div>
+<p class="dv-next">Experimenta: “em <a class="dv-oid" href="#5a">5a</a> guarda o filtro e a vista entre sessões” · “mete o perfil no avatar em cima” · “monta o protótipo clicável com <a class="dv-oid" href="#5a">5a</a> + <a class="dv-oid" href="#4a">4a</a>”</p>
+</section>
+
+<section class="dv-turn" id="t4">
+<div class="dv-thd"><a class="dv-tid" href="#t4">4</a><span class="dv-tname"><a class="dv-oid" href="#1c">1c</a> + <a class="dv-oid" href="#1d">1d</a> juntos — arrastar <b>com</b> o vídeo embebido (são o mesmo ecrã, não dois)</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="4a">
+<div class="dv-olabel"><a class="dv-oid" href="#4a">4a</a>Pilha expansível · toca na linha para abrir o player e adivinhar o dono; arrasta pelo punho para ordenar <b>(experimenta)</b></div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>21:06</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 12px">
+<div style="font:400 24px/1.08 var(--font-heading)">Ouve, ordena, adivinha</div>
+<div style="font-size:11.5px;color:var(--color-neutral-700)">O topo leva 5 pontos, o fundo leva 1. Toca para ouvir; arrasta pelo punho para mudar de lugar.</div>
+</div>
+<div class="bd" style="overflow-y:auto">
+<div ref="{{ ref4 }}" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;touch-action:none">
+<sc-for list="{{ pilha4 }}" as="t" hint-placeholder-count="5">
+<div style="border-radius:var(--radius-md);background:{{ t.bg }};box-shadow:{{ t.sh }};border:1px solid var(--color-divider);overflow:hidden">
+<div style="display:flex;align-items:center;gap:11px;padding:0 12px;min-height:72px">
+<div style="width:42px;height:42px;flex:none;border-radius:999px;background:var(--color-accent);color:var(--color-bg);display:flex;flex-direction:column;align-items:center;justify-content:center">
+<span style="font:400 17px/1 var(--font-heading)">{{ t.pts }}</span><span style="font:700 7px var(--font-body);letter-spacing:.08em">PTS</span>
+</div>
+<button onClick="{{ t.onToggle }}" style="flex:1;min-width:0;min-height:56px;background:transparent;border:0;cursor:pointer;text-align:left;padding:0">
+<div style="display:flex;align-items:center;gap:7px">
+<span style="font:600 10px ui-monospace,monospace;color:var(--color-accent-700);background:var(--color-accent-200);padding:2px 7px;border-radius:999px">#0{{ t.num }}</span>
+<span style="font:600 12.5px var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span>
+</div>
+<div style="font-size:11px;color:var(--color-neutral-600);margin-top:3px">{{ t.artist }}</div>
+</button>
+<div onPointerDown="{{ t.onGrab }}" style="width:42px;height:56px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:grab;border-radius:var(--radius-sm)" style-hover="background:var(--color-neutral-200)">
+<span style="width:17px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span><span style="width:17px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span><span style="width:17px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span>
+</div>
+</div>
+<sc-if value="{{ t.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 12px 13px">
+<div style="aspect-ratio:16/9;border-radius:var(--radius-sm);background:var(--color-neutral-300);display:flex;align-items:center;justify-content:center;margin-bottom:11px">
+<span style="width:46px;height:46px;border-radius:999px;background:var(--color-neutral-100);color:var(--color-neutral-800);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"></path></svg></span>
+</div>
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:7px">Quem submeteu esta?</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ t.people }}" as="p" hint-placeholder-count="5">
+<button onClick="{{ p.onPick }}" style="min-height:36px;padding:0 13px;border-radius:999px;border:1px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font:600 11.5px var(--font-body);cursor:pointer">{{ p.nick }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<button style="width:100%;min-height:50px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font:400 16px var(--font-heading);cursor:pointer;margin-bottom:18px">Entregar voto</button>
+</div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="4b">
+<div class="dv-olabel"><a class="dv-oid" href="#4b">4b</a>Dois passos · primeiro ouves tudo em ecrã cheio, depois ordenas a pilha já de memória <b>(experimenta)</b></div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>21:07</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 12px">
+<div style="font:400 22px/1.08 var(--font-heading);margin-bottom:9px">Jornada 3 · Guilty Pleasure</div>
+<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-neutral-200)">
+<button onClick="{{ onOuvir }}" style="flex:1;min-height:38px;border:0;border-radius:999px;background:{{ segOuvirBg }};color:{{ segOuvirFg }};font:600 12px var(--font-body);cursor:pointer">1 · Ouvir</button>
+<button onClick="{{ onOrdenar }}" style="flex:1;min-height:38px;border:0;border-radius:999px;background:{{ segOrdBg }};color:{{ segOrdFg }};font:600 12px var(--font-body);cursor:pointer">2 · Ordenar</button>
+</div>
+</div>
+<div class="bd" style="overflow-y:auto">
+<sc-if value="{{ passoOuvir }}" hint-placeholder-val="{{ true }}">
+<div style="aspect-ratio:1;border-radius:var(--radius-lg);background:var(--color-neutral-300);display:flex;align-items:center;justify-content:center;margin-bottom:14px">
+<span style="width:64px;height:64px;border-radius:999px;background:var(--color-neutral-100);color:var(--color-neutral-800);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"></path></svg></span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+<span style="font:600 10px ui-monospace,monospace;color:var(--color-accent-700);background:var(--color-accent-200);padding:3px 8px;border-radius:999px">{{ atualNum }}</span>
+<span style="font-size:11px;color:var(--color-neutral-600)">{{ contador }}</span>
+</div>
+<div style="font:400 22px/1.1 var(--font-heading)">{{ atualTitle }}</div>
+<div style="font-size:12px;color:var(--color-neutral-700);margin-bottom:14px">{{ atualArtist }}</div>
+<div style="display:flex;gap:9px;margin-bottom:12px">
+<button onClick="{{ onPrev }}" style="flex:1;min-height:48px;border:1px solid var(--color-divider);border-radius:999px;background:transparent;color:var(--color-text);font:600 13px var(--font-body);cursor:pointer" style-hover="background:var(--color-neutral-200)">← anterior</button>
+<button onClick="{{ onNext }}" style="flex:1;min-height:48px;border:1px solid var(--color-divider);border-radius:999px;background:transparent;color:var(--color-text);font:600 13px var(--font-body);cursor:pointer" style-hover="background:var(--color-neutral-200)">seguinte →</button>
+</div>
+<button onClick="{{ onOrdenar }}" style="width:100%;min-height:50px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font:400 16px var(--font-heading);cursor:pointer;margin-bottom:18px">Já ouvi tudo · ordenar</button>
+</sc-if>
+<sc-if value="{{ passoOrdenar }}" hint-placeholder-val="{{ false }}">
+<div ref="{{ ref4b }}" style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;touch-action:none">
+<sc-for list="{{ pilha4b }}" as="t" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:11px;height:62px;padding:0 12px;border-radius:var(--radius-md);background:{{ t.bg }};border:1px solid var(--color-divider)">
+<span style="width:34px;height:34px;flex:none;border-radius:999px;background:var(--color-accent);color:var(--color-bg);display:flex;align-items:center;justify-content:center;font:400 15px var(--font-heading)">{{ t.pts }}</span>
+<div style="flex:1;min-width:0"><div style="font:600 12.5px var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</div><div style="font-size:10.5px;color:var(--color-neutral-600)">{{ t.artist }}</div></div>
+<div onPointerDown="{{ t.onGrab }}" style="width:40px;height:48px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:grab;border-radius:var(--radius-sm)" style-hover="background:var(--color-neutral-200)">
+<span style="width:16px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span><span style="width:16px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span><span style="width:16px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="background:var(--color-accent-2-200);color:var(--color-accent-2-900);border-radius:var(--radius-md);padding:12px 14px;font-size:11.5px;margin-bottom:12px">Falta adivinhar os donos — aparece no passo seguinte, antes de entregar.</div>
+<button style="width:100%;min-height:50px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font:400 16px var(--font-heading);cursor:pointer;margin-bottom:18px">Continuar para as adivinhações</button>
+</sc-if>
+</div>
+</div></div>
+</div>
+
+</div>
+<p class="dv-next">Experimenta: “fica com <a class="dv-oid" href="#4a">4a</a> e mete o player sempre aberto no primeiro cartão” · “em <a class="dv-oid" href="#4b">4b</a> junta as adivinhações ao passo 2” · “monta o protótipo clicável com <a class="dv-oid" href="#5a">5a</a> + <a class="dv-oid" href="#4a">4a</a>”</p>
+</section>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Livro de regras + termos</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="2b">
+<div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Livro de regras · as 13 secções em acordeão, do repo <b>(toca para abrir)</b></div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>21:08</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 12px">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+<span style="font:600 12px var(--font-body);color:var(--color-accent-700)">← início</span>
+<span style="font:600 10px var(--font-body);text-transform:uppercase;letter-spacing:.06em;color:var(--color-accent-2-800);background:var(--color-accent-2-200);border-radius:999px;padding:3px 9px">atualizado 12 set 2026</span>
+</div>
+<div style="font:400 30px/1.04 var(--font-heading)">Como se joga</div>
+<div style="font-size:12px;color:var(--color-neutral-700);margin-top:5px">Submissões cegas, votação por ordenação, revelação. Estas são as regras completas — a fonte oficial.</div>
+</div>
+<div class="bd" style="overflow-y:auto">
+<div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
+<sc-for list="{{ regras }}" as="r" hint-placeholder-count="13">
+<div style="border-radius:var(--radius-md);background:{{ r.bg }};border:1px solid var(--color-divider);overflow:hidden">
+<button onClick="{{ r.onToggle }}" style="width:100%;min-height:52px;display:flex;align-items:center;gap:11px;padding:10px 14px;background:transparent;border:0;cursor:pointer;text-align:left" style-hover="background:var(--color-neutral-200)">
+<span style="width:26px;height:26px;flex:none;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);display:flex;align-items:center;justify-content:center;font:600 11px ui-monospace,monospace">{{ r.n }}</span>
+<span style="flex:1;font:600 13px var(--font-body);color:var(--color-text)">{{ r.t }}</span>
+<span style="font:400 18px var(--font-heading);color:var(--color-accent-700);width:14px;text-align:center">{{ r.caret }}</span>
+</button>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ r.body }}" as="line" hint-placeholder-count="3">
+<div style="display:flex;gap:9px;font-size:12px;line-height:1.5;color:var(--color-neutral-800)">
+<span style="width:6px;height:6px;flex:none;border-radius:999px;background:var(--color-accent-2-600);margin-top:6px;display:block"></span><span>{{ line }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="background:var(--color-accent-2-100);border-radius:var(--radius-md);padding:13px 15px;font-size:11.5px;color:var(--color-accent-2-900);margin-bottom:18px">As regras afinam-se com o tempo. Quando algo mudar no jogo, é aqui que fica registado.</div>
+</div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="2c">
+<div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Termos &amp; Condições · versão curta e legível, com aceitação no fundo <b>(toca no aceitar)</b></div>
+<div class="ph"><div class="scr" style="background:var(--color-neutral-100)">
+<div class="sb"><span>21:10</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 12px">
+<div style="display:inline-flex;align-items:center;gap:7px;background:var(--color-neutral-200);color:var(--color-neutral-800);border-radius:999px;padding:4px 11px;font:700 10px var(--font-body);text-transform:uppercase;letter-spacing:.08em">v1.0 · 12 set 2026</div>
+<div style="font:400 28px/1.05 var(--font-heading);margin:9px 0 4px">Termos &amp; Condições</div>
+<div style="font-size:12px;color:var(--color-neutral-700)">Jogo entre amigos, sem fins comerciais. Em linguagem simples — cada secção abre para o texto completo.</div>
+</div>
+<div class="bd" style="overflow-y:auto">
+<div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px">
+<sc-for list="{{ termos }}" as="r" hint-placeholder-count="9">
+<div style="border-radius:var(--radius-md);background:{{ r.bg }};border:1px solid var(--color-divider);overflow:hidden">
+<button onClick="{{ r.onToggle }}" style="width:100%;min-height:52px;display:flex;align-items:center;gap:11px;padding:10px 14px;background:transparent;border:0;cursor:pointer;text-align:left" style-hover="background:var(--color-neutral-200)">
+<span style="width:26px;height:26px;flex:none;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900);display:flex;align-items:center;justify-content:center;font:600 11px ui-monospace,monospace">{{ r.n }}</span>
+<span style="flex:1;font:600 13px var(--font-body);color:var(--color-text)">{{ r.t }}</span>
+<span style="font:400 18px var(--font-heading);color:var(--color-accent-2-800);width:14px;text-align:center">{{ r.caret }}</span>
+</button>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ r.body }}" as="line" hint-placeholder-count="3">
+<div style="display:flex;gap:9px;font-size:12px;line-height:1.5;color:var(--color-neutral-800)">
+<span style="width:6px;height:6px;flex:none;border-radius:999px;background:var(--color-accent-500);margin-top:6px;display:block"></span><span>{{ line }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="font-size:11px;color:var(--color-neutral-600);margin-bottom:14px">Ao aceitar confirmas também as <b>regras do jogo</b> e a <b>política de privacidade</b>. Podes pedir a exportação ou o apagamento da conta a qualquer momento.</div>
+</div>
+<div style="flex:none;padding:12px 18px 18px;border-top:1px solid var(--color-divider);background:var(--color-bg)">
+<button onClick="{{ onAceitar }}" style="width:100%;min-height:48px;display:flex;align-items:center;gap:11px;background:transparent;border:0;cursor:pointer;text-align:left;padding:0">
+<span style="width:26px;height:26px;flex:none;border-radius:8px;border:2px solid var(--color-accent-2-600);background:{{ aceitoBg }};color:{{ aceitoFg }};display:flex;align-items:center;justify-content:center;font:700 14px var(--font-body)">✓</span>
+<span style="flex:1;font-size:12px;line-height:1.4;color:var(--color-text)">Li e aceito os termos, as regras e o tratamento dos meus dados.</span>
+</button>
+<button style="width:100%;min-height:50px;border:0;border-radius:999px;background:{{ aceitoBtnBg }};color:{{ aceitoBtnFg }};font:400 16px var(--font-heading);cursor:pointer;margin-top:10px">Continuar para o jogo</button>
+</div>
+</div></div>
+</div>
+
+</div>
+<p class="dv-next">Experimenta: “mete as regras dentro de <a class="dv-oid" href="#5a">5a</a> como onboarding” · “faz uma versão curta dos termos para o ecrã de registo” · “monta o protótipo clicável com <a class="dv-oid" href="#5a">5a</a> + <a class="dv-oid" href="#1d">1d</a>”</p>
+</section>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Timbre · quatro direções para a app móvel</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Casa · direto ao sistema: mosaico lavado, cartão da jornada viva, duas tabelas em barras</div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>21:04</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div class="bd" style="overflow-y:auto">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+<div><div style="font:400 26px var(--font-heading);line-height:1.05">{{ groupName }}</div><div style="font-size:11.5px;color:var(--color-neutral-600)">6 membros · 2 jornadas jogadas</div></div>
+<div style="width:40px;height:40px;border-radius:999px;background:var(--color-accent-300);display:flex;align-items:center;justify-content:center;font:400 15px var(--font-heading);color:var(--color-accent-800)">LS</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px">
+<div style="aspect-ratio:1;background:var(--color-accent-300)"></div><div style="aspect-ratio:1;background:var(--color-accent-2-300)"></div><div style="aspect-ratio:1;background:var(--color-neutral-300)"></div><div style="aspect-ratio:1;background:var(--color-accent-2-400)"></div><div style="aspect-ratio:1;background:var(--color-accent-400)"></div><div style="aspect-ratio:1;background:var(--color-neutral-400)"></div>
+</div>
+<div style="background:var(--color-surface);border-radius:var(--radius-lg);padding:18px;margin-bottom:16px;box-shadow:var(--shadow-sm)">
+<div style="display:inline-flex;align-items:center;gap:7px;background:var(--color-accent-200);color:var(--color-accent-800);border-radius:999px;padding:5px 11px;font:700 10.5px var(--font-body);text-transform:uppercase;letter-spacing:.08em"><span style="width:7px;height:7px;border-radius:999px;background:var(--color-accent-600);display:block"></span>votação aberta</div>
+<div style="font:400 24px var(--font-heading);margin:10px 0 4px">Jornada 3 · {{ roundTheme }}</div>
+<div style="font-size:12px;color:var(--color-neutral-700);margin-bottom:12px">Organizador: Bruno · 3 votos entregues</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+<span style="font:600 11px var(--font-body);padding:4px 10px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-800)">Rita ✓</span><span style="font:600 11px var(--font-body);padding:4px 10px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-800)">Chico ✓</span><span style="font:600 11px var(--font-body);padding:4px 10px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-800)">Russo ✓</span><span style="font:600 11px var(--font-body);padding:4px 10px;border-radius:999px;background:var(--color-neutral-200);color:var(--color-neutral-700)">Sofia</span><span style="font:600 11px var(--font-body);padding:4px 10px;border-radius:999px;background:var(--color-neutral-200);color:var(--color-neutral-700)">tu</span>
+</div>
+<button style="width:100%;min-height:48px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font:400 16px var(--font-heading);cursor:pointer" style-hover="background:var(--color-accent-600)">Votar &amp; adivinhar →</button>
+</div>
+<div style="font:700 11px var(--font-body);text-transform:uppercase;letter-spacing:.1em;color:var(--color-neutral-600);margin-bottom:8px">Música · acumulado</div>
+<div style="background:var(--color-neutral-100);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:11px">
+<sc-for list="{{ musica }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="font:600 11px ui-monospace,monospace;color:var(--color-neutral-500);width:12px">{{ r.pos }}</span>
+<div style="flex:1;min-width:0"><div style="font:600 12.5px var(--font-body);margin-bottom:4px">{{ r.nick }}</div><div style="height:7px;border-radius:999px;background:var(--color-neutral-200)"><div style="height:7px;border-radius:999px;background:var(--color-accent);width:{{ r.w }}"></div></div></div>
+<span style="font:400 17px var(--font-heading);color:var(--color-accent-700)">{{ r.v }}</span>
+</div>
+</sc-for>
+</div>
+<div style="font:700 11px var(--font-body);text-transform:uppercase;letter-spacing:.1em;color:var(--color-neutral-600);margin-bottom:8px">Adivinhações</div>
+<div style="background:var(--color-neutral-100);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:20px;display:flex;flex-direction:column;gap:11px">
+<sc-for list="{{ adivinhas }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="font:600 11px ui-monospace,monospace;color:var(--color-neutral-500);width:12px">{{ r.pos }}</span>
+<div style="flex:1;min-width:0"><div style="font:600 12.5px var(--font-body);margin-bottom:4px">{{ r.nick }}</div><div style="height:7px;border-radius:999px;background:var(--color-neutral-200)"><div style="height:7px;border-radius:999px;background:var(--color-accent-2-600);width:{{ r.w }}"></div></div></div>
+<span style="font:400 17px var(--font-heading);color:var(--color-accent-2-700)">{{ r.v }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="tabs"><div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path></svg>Casa</div><div class="tab"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Salas</div><div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle></svg>Biblioteca</div><div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"></path><path d="M12 17.5h.01"></path></svg>O que é isto?</div></div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Casa · vinil: disco de capas ao centro, números enormes em Caprasimo, tabela em pista de pastilhas</div>
+<div class="ph"><div class="scr" style="background:var(--color-accent-2-900)">
+<div class="sb" style="color:var(--color-accent-2-200)"><span>21:04</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div class="bd" style="overflow-y:auto">
+<div style="display:flex;align-items:baseline;justify-content:space-between;color:var(--color-accent-2-100)">
+<div style="font:400 22px var(--font-heading)">Timbre</div>
+<div style="font:600 11px var(--font-body);color:var(--color-accent-2-300)">{{ groupName }}</div>
+</div>
+<div style="position:relative;margin:18px auto 6px;width:250px;height:250px;border-radius:999px;background:radial-gradient(circle at 50% 50%, var(--color-accent-2-800) 0 24%, var(--color-accent-700) 24% 26%, var(--color-accent-2-800) 26% 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(0,0,0,.35)">
+<div style="position:absolute;inset:12px;border-radius:999px;border:1px solid rgba(245,234,216,.12)"></div>
+<div style="position:absolute;inset:34px;border-radius:999px;border:1px solid rgba(245,234,216,.1)"></div>
+<div style="width:96px;height:96px;border-radius:999px;background:var(--color-accent-400);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--color-accent-900)">
+<div style="font:400 34px/1 var(--font-heading)">03</div><div style="font:700 9px var(--font-body);letter-spacing:.12em;text-transform:uppercase">jornada</div>
+</div>
+</div>
+<div style="text-align:center;color:var(--color-accent-2-100);margin-bottom:16px">
+<div style="font:400 28px var(--font-heading);line-height:1.1">{{ roundTheme }}</div>
+<div style="font-size:12px;color:var(--color-accent-2-300)">votação fecha domingo · 3 de 5 já votaram</div>
+</div>
+<button style="width:100%;min-height:50px;border:0;border-radius:999px;background:var(--color-accent-400);color:var(--color-accent-900);font:400 17px var(--font-heading);cursor:pointer;margin-bottom:22px" style-hover="background:var(--color-accent-300)">Entrar na votação</button>
+<div style="font:700 10px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-2-400);margin-bottom:10px">A pista · música</div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px">
+<sc-for list="{{ pista }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }}">
+<span style="font:400 22px/1 var(--font-heading);width:30px">{{ r.pos }}</span>
+<span style="flex:1;font:600 13px var(--font-body)">{{ r.nick }}</span>
+<span style="font:400 18px var(--font-heading)">{{ r.v }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="tabs" style="background:var(--color-accent-2-800);border-top-color:rgba(245,234,216,.12)"><div class="tab on" style="color:var(--color-accent-400)"><svg viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path></svg>Casa</div><div class="tab" style="color:var(--color-accent-2-400)"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Salas</div><div class="tab" style="color:var(--color-accent-2-400)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle></svg>Biblioteca</div><div class="tab" style="color:var(--color-accent-2-400)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"></path><path d="M12 17.5h.01"></path></svg>O que é isto?</div></div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Votar · pilha arrastável: arrasta as músicas por ordem e os pontos 1…N caem sozinhos <b>(experimenta)</b></div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>21:06</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 12px">
+<div style="font:400 24px var(--font-heading);line-height:1.1">Ordena as 5 músicas</div>
+<div style="font-size:12px;color:var(--color-neutral-700)">Arrasta pelo punho. O topo leva 5 pontos, o fundo leva 1. A tua música não entra.</div>
+</div>
+<div class="bd" style="overflow-y:auto">
+<div ref="{{ listRef }}" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;touch-action:none">
+<sc-for list="{{ pilha }}" as="t" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;height:80px;padding:0 14px;border-radius:var(--radius-md);background:{{ t.bg }};box-shadow:{{ t.sh }};border:1px solid var(--color-divider)">
+<div style="width:44px;height:44px;flex:none;border-radius:999px;background:var(--color-accent);color:var(--color-bg);display:flex;flex-direction:column;align-items:center;justify-content:center">
+<span style="font:400 18px/1 var(--font-heading)">{{ t.pts }}</span><span style="font:700 7px var(--font-body);letter-spacing:.08em">PTS</span>
+</div>
+<div style="flex:1;min-width:0">
+<div style="font:600 13px var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</div>
+<div style="font-size:11px;color:var(--color-neutral-600);margin-bottom:5px">{{ t.artist }}</div>
+<div style="display:inline-flex;align-items:center;gap:5px;font:600 10.5px var(--font-body);padding:3px 9px;border-radius:999px;background:var(--color-neutral-200);color:var(--color-neutral-700)">#{{ t.num }} · adivinhar dono</div>
+</div>
+<div onPointerDown="{{ t.onGrab }}" style="width:44px;height:60px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:grab;border-radius:var(--radius-sm)" style-hover="background:var(--color-neutral-200)">
+<span style="width:18px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span><span style="width:18px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span><span style="width:18px;height:2px;border-radius:2px;background:var(--color-neutral-500);display:block"></span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--radius-md);background:var(--color-accent-2-200);color:var(--color-accent-2-800);font-size:11.5px;margin-bottom:16px">
+<span style="width:26px;height:26px;flex:none;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-accent-2-100);display:flex;align-items:center;justify-content:center;font:700 13px var(--font-body)">i</span>
+Ninguém vê a tua ordem até à revelação — nem o organizador.
+</div>
+<button style="width:100%;min-height:50px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font:400 16px var(--font-heading);cursor:pointer;margin-bottom:18px">Entregar voto</button>
+</div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Votar · fichas 1–N como na web: toca no número e no dono, cada valor só uma vez <b>(experimenta)</b></div>
+<div class="ph"><div class="scr">
+<div class="sb"><span>21:06</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 10px;display:flex;align-items:flex-end;justify-content:space-between">
+<div><div style="font:400 23px var(--font-heading);line-height:1.1">{{ roundTheme }}</div><div style="font-size:11.5px;color:var(--color-neutral-700)">{{ progresso }}</div></div>
+<div style="width:46px;height:46px;border-radius:999px;border:3px solid var(--color-accent-300);display:flex;align-items:center;justify-content:center;font:400 14px var(--font-heading);color:var(--color-accent-700)">{{ usados }}</div>
+</div>
+<div class="bd" style="overflow-y:auto">
+<sc-for list="{{ fichas }}" as="t" hint-placeholder-count="3">
+<div style="border-radius:var(--radius-lg);background:var(--color-neutral-100);border:1px solid var(--color-divider);padding:14px;margin-bottom:12px">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:10px">
+<span style="font:600 11px ui-monospace,monospace;color:var(--color-accent-700);background:var(--color-accent-200);padding:3px 8px;border-radius:999px">#{{ t.num }}</span>
+<span style="flex:1;font:600 13px var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span>
+</div>
+<div style="height:96px;border-radius:var(--radius-md);background:var(--color-neutral-300);display:flex;align-items:center;justify-content:center;margin-bottom:12px">
+<span style="width:48px;height:48px;border-radius:999px;background:var(--color-neutral-100);display:flex;align-items:center;justify-content:center;font:400 16px var(--font-heading);color:var(--color-neutral-800)">▶</span>
+</div>
+<div style="display:flex;gap:7px;margin-bottom:11px">
+<sc-for list="{{ t.chips }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.onPick }}" style="flex:1;height:46px;border-radius:var(--radius-sm);border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:400 17px var(--font-heading);cursor:pointer">{{ c.v }}</button>
+</sc-for>
+</div>
+<button onClick="{{ t.onOpen }}" style="width:100%;min-height:44px;border:1px solid var(--color-divider);border-radius:999px;background:transparent;color:var(--color-text);font:600 12px var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 16px" style-hover="background:var(--color-neutral-200)"><span>Quem submeteu esta?</span><span style="color:var(--color-accent-700);font:600 12px var(--font-body)">{{ t.guess }}</span></button>
+<sc-if value="{{ t.open }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">
+<sc-for list="{{ t.people }}" as="p" hint-placeholder-count="5">
+<button onClick="{{ p.onPick }}" style="min-height:38px;padding:0 14px;border-radius:999px;border:1px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font:600 12px var(--font-body);cursor:pointer">{{ p.nick }}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<button style="width:100%;min-height:50px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font:400 16px var(--font-heading);cursor:pointer;margin-bottom:18px">Entregar voto</button>
+</div>
+</div></div>
+</div>
+
+<div class="dv-opt" id="1e">
+<div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Revelação · cartas por virar: toca para desmascarar o dono, com concordância e insígnias <b>(experimenta)</b></div>
+<div class="ph"><div class="scr" style="background:var(--color-neutral-100)">
+<div class="sb"><span>21:12</span><span style="letter-spacing:2px">● ▮▮ ▰</span></div>
+<div style="flex:none;padding:0 18px 12px">
+<div style="display:inline-flex;align-items:center;gap:7px;background:var(--color-accent-2-200);color:var(--color-accent-2-800);border-radius:999px;padding:5px 11px;font:700 10.5px var(--font-body);text-transform:uppercase;letter-spacing:.08em">revelação</div>
+<div style="font:400 26px var(--font-heading);margin:9px 0 2px;line-height:1.08">Jornada 3 · {{ roundTheme }}</div>
+<div style="font-size:12px;color:var(--color-neutral-700)">Venceu <b>Russo</b> com 30 pontos · Chico acertou 6/6 donos</div>
+</div>
+<div class="bd" style="overflow-y:auto">
+<sc-for list="{{ reveal }}" as="s" hint-placeholder-count="4">
+<div onClick="{{ s.onFlip }}" style="border-radius:var(--radius-lg);background:{{ s.bg }};border:1px solid var(--color-divider);padding:15px;margin-bottom:11px;cursor:pointer;box-shadow:var(--shadow-sm)">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:52px;height:52px;flex:none;border-radius:999px;background:{{ s.avBg }};color:{{ s.avFg }};display:flex;align-items:center;justify-content:center;font:400 17px var(--font-heading)">{{ s.face }}</div>
+<div style="flex:1;min-width:0">
+<div style="font:600 13px var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.title }}</div>
+<div style="font-size:11px;color:var(--color-neutral-600)">{{ s.sub }}</div>
+</div>
+<div style="text-align:right"><div style="font:400 24px/1 var(--font-heading);color:var(--color-accent-700)">{{ s.pts }}</div><div style="font:700 8px var(--font-body);letter-spacing:.1em;color:var(--color-neutral-600)">PONTOS</div></div>
+</div>
+<sc-if value="{{ s.flipped }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:13px;padding-top:12px;border-top:1px solid var(--color-divider)">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+<span style="font:600 10.5px var(--font-body);color:var(--color-neutral-700);width:88px">Concordância</span>
+<div style="flex:1;height:8px;border-radius:999px;background:var(--color-neutral-300)"><div style="height:8px;border-radius:999px;background:var(--color-accent-2-600);width:{{ s.concW }}"></div></div>
+<span style="font:600 11px ui-monospace,monospace;color:var(--color-accent-2-800)">{{ s.conc }}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ s.badges }}" as="b" hint-placeholder-count="2">
+<span style="font:600 11px var(--font-body);padding:4px 10px;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800)">{{ b }}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<div style="font-size:11px;color:var(--color-neutral-600);text-align:center;margin:4px 0 18px">Toca numa carta para desmascarar o dono.</div>
+</div>
+</div></div>
+</div>
+
+</div>
+<p class="dv-next">Experimenta: “segue <a class="dv-oid" href="#1b">1b</a> mas com a votação de <a class="dv-oid" href="#1c">1c</a>” · “torna <a class="dv-oid" href="#1a">1a</a> num protótipo clicável com todos os ecrãs” · “mostra as salas públicas e a Batalha dos Sexos”</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;groupName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Sons de Odivelas&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;roundTheme&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Guilty Pleasure&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  tracks = [
+    { id: 't1', num: 1, title: 'Barbie Girl', artist: 'Aqua' },
+    { id: 't2', num: 2, title: 'Bye Bye Bye', artist: 'NSYNC' },
+    { id: 't3', num: 3, title: 'Ai se eu te pego', artist: 'Michel Teló' },
+    { id: 't4', num: 4, title: 'Umbrella', artist: 'Rihanna' },
+    { id: 't5', num: 5, title: 'Dragostea Din Tei', artist: 'O-Zone' },
+  ];
+  people = [
+    { id: 'p1', nick: 'Bruno' }, { id: 'p2', nick: 'Chico' }, { id: 'p3', nick: 'Russo' },
+    { id: 'p4', nick: 'Rita' }, { id: 'p5', nick: 'Sofia' },
+  ];
+  state = { order: ['t2', 't4', 't1', 't5', 't3'], dragId: null, points: { t2: 5 }, guesses: { t2: 'p3' }, open: null, flipped: ['t2'], openRule: 'r1', openTerm: 't3', accepted: false };
+
+  regras = [
+    { id: 'r1', n: '1', t: 'O jogo em 30 segundos', body: ['O organizador abre uma jornada com um tema.', 'Cada jogador submete uma música em segredo.', 'A votação abre: músicas anónimas e numeradas.', 'Pontuas as dos outros e adivinhas os donos.', 'Revelação: donos, vencedor e matriz de votos.', 'O organizador roda e a classificação soma.'] },
+    { id: 'r2', n: '2', t: 'Pré-requisitos para jogar', body: ['Ter conta com o teu email.', 'Pertencer a um grupo privado ou entrar numa sala pública.', 'Ser participante da jornada — a lista congela quando ela começa.', 'Mínimos: 2 participantes e 2 músicas para abrir a votação.'] },
+    { id: 'r3', n: '3', t: 'Grupos privados vs. salas públicas', body: ['Privado: só por convite, com organizador por jornada e sem relógio.', 'Pública: tema automático, uma jornada nova por semana, sem organizador.', 'Na sala pública só vota quem submeteu — ninguém é penalizado por uma ronda em que não entrou.'] },
+    { id: 'r4', n: '4', t: 'Criar ou entrar num grupo', body: ['Criar: ficas dono e convidas por email ou procurando jogadores.', 'Entrar: aceitas um convite; os emails são normalizados, sem duplicados.', 'Perfil: alcunha, géneros favoritos, hino e equipa (para a Batalha dos Sexos).'] },
+    { id: 'r5', n: '5', t: 'A jornada, fase a fase', body: ['Fase 1 · Submissões (cego): um título e um link por pessoa; podes alterar até fechar; sem músicas repetidas.', 'Fase 2 · Votação: músicas anónimas com número aleatório; pontuas e adivinhas; podes rever o voto.', 'Fase 3 · Revelação: donos, vencedor, matriz completa de votos e comentários.'] },
+    { id: 'r6', n: '6', t: 'O que é um voto válido', body: ['Pontuas todas as músicas exceto a tua.', 'Cada valor de 1 até N usado uma única vez — é uma ordenação.', 'O valor mais alto é a tua favorita; o 1 é a que menos gostaste.', 'Adivinhações: não repetes a mesma pessoa nem te adivinhas a ti.'] },
+    { id: 'r7', n: '7', t: 'Como é feita a pontuação', body: ['Música: cada música soma os pontos recebidos, creditados ao dono.', 'Adivinhações: +1 por dono certo, em competição paralela.', 'Não votar depois de submeter: −1 ponto.'] },
+    { id: 'r8', n: '8', t: 'Vencedor e desempates', body: ['1. Mais pontos totais (já com penalização).', '2. Mais votos no valor máximo.', '3. Quem ganhou há mais tempo (ou nunca ganhou).', '4. Por fim, a ordem de submissão.'] },
+    { id: 'r9', n: '9', t: 'Classificação do campeonato', body: ['Quadro de Música e quadro de Adivinhações — dois rankings independentes.', 'Jornadas ganhas por jogador.', 'Destaques: sequência de vitórias, maior seca, melhor detetive.'] },
+    { id: 'r10', n: '10', t: 'Rotação do organizador', body: ['Roda a cada jornada, pela ordem de entrada no grupo.', 'O jogo sugere o próximo, mas podem trocar entre vocês.', 'Só o organizador fecha submissões, revela ou remove quem ficou de fora.'] },
+    { id: 'r11', n: '11', t: 'Concordância e métricas', body: ['Concordância 0.00–1.00: 1.00 é unânime, 0.00 é o grupo dividido.', 'Média e média geométrica mostram consistência.', 'São informativas: não entram na pontuação nem nos desempates.'] },
+    { id: 'r12', n: '12', t: 'Ética e fair-play', body: ['Respeita o cego — não reveles nem investigues antes da revelação.', 'Vota pela música, não pela pessoa.', 'Sem conluios nem trocas de pontos.', 'Joga o tema e vota sempre que jogas.', 'Sê fixe nos comentários.'] },
+    { id: 'r13', n: '13', t: 'Perguntas rápidas', body: ['Podes mudar o voto até a votação fechar.', 'Entraste agora? Jogas a partir da próxima jornada.', 'Quem não submeteu não segura a revelação.', 'Links que não embebem abrem no serviço com "▶ Ouvir a música".'] },
+  ];
+
+  termos = [
+    { id: 't1', n: '1', t: 'Quem somos e o que é isto', body: ['O Timbre é um jogo social de música, feito e mantido entre amigos, sem fins comerciais.', 'Ao criar conta ou entrar num grupo aceitas estes termos e as regras do jogo.'] },
+    { id: 't2', n: '2', t: 'Conta e idade', body: ['Precisas de um email válido; uma conta por pessoa.', 'Idade mínima 16 anos (ou o mínimo legal do teu país para consentir tratamento de dados).', 'És responsável por manter o acesso ao teu email seguro.'] },
+    { id: 't3', n: '3', t: 'Conteúdo que submetes', body: ['Submetes links para serviços de terceiros (YouTube, Spotify e afins) — o Timbre não aloja nem distribui música.', 'Não carregues ficheiros de música nem links para cópias não autorizadas.', 'Garantes ter o direito de partilhar o link e que o conteúdo não é ilegal, odioso ou sexualmente explícito.', 'Títulos, comentários e alcunhas ficam visíveis ao teu grupo.'] },
+    { id: 't4', n: '4', t: 'Conduta e sanções', body: ['Proibido conluio, votos combinados, contas múltiplas e assédio.', 'O organizador pode remover alguém de uma jornada; o dono do grupo pode remover do grupo.', 'Violações graves podem levar ao encerramento da conta.'] },
+    { id: 't5', n: '5', t: 'Os teus dados (RGPD)', body: ['Guardamos: email, alcunha, submissões, votos, adivinhações, comentários e — se o preencheres — equipa e géneros favoritos.', 'Finalidade: fazer o jogo funcionar e calcular classificações. Sem publicidade e sem venda de dados.', 'Os votos são secretos até à revelação e depois ficam visíveis ao grupo — é parte do jogo.', 'Direitos: acesso, correção, exportação e apagamento. Pede e apagamos a conta em 30 dias.'] },
+    { id: 't6', n: '6', t: 'Serviços de terceiros', body: ['Os reprodutores embebidos são dos respetivos serviços e seguem os termos e cookies deles.', 'O início de sessão pode usar o Google; nesse caso recebemos nome e email.', 'A app é alojada em infraestrutura de terceiros na UE quando possível.'] },
+    { id: 't7', n: '7', t: 'Cookies e sessão', body: ['Usamos apenas cookies necessários para manteres a sessão aberta.', 'Não usamos cookies de publicidade nem rastreio entre sites.'] },
+    { id: 't8', n: '8', t: 'Sem garantias, sem prémios', body: ['O jogo é fornecido "tal como está": pode falhar, mudar de regras ou parar.', 'Pontos, vitórias e insígnias não têm valor monetário e não são prémios.', 'Não somos responsáveis por indisponibilidade dos serviços de música.'] },
+    { id: 't9', n: '9', t: 'Alterações, lei e contacto', body: ['Avisamos na app quando estes termos mudarem; continuar a jogar é aceitar a versão nova.', 'Aplica-se a lei portuguesa; foro do teu domicílio quando sejas consumidor.', 'Dúvidas ou pedidos de dados: ola@timbre.app'] },
+  ];
+  listRef = React.createRef();
+  ref4 = React.createRef();
+  ref4b = React.createRef();
+  ref7 = React.createRef();
+
+  startDrag(e, id, key, ref) {
+    e.preventDefault();
+    key = key || 'order';
+    const el = (ref || this.listRef).current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const n = this.state[key].length;
+    const rowH = rect.height / n;
+    const dragKey = key === 'order' ? 'dragId' : 'drag' + key;
+    this.setState(() => { const s = {}; s[dragKey] = id; return s; });
+    const move = (ev) => {
+      const i = Math.max(0, Math.min(n - 1, Math.floor((ev.clientY - rect.top) / rowH)));
+      const cur = this.state[key].indexOf(id);
+      if (i !== cur) {
+        const o = this.state[key].slice();
+        o.splice(cur, 1); o.splice(i, 0, id);
+        this.setState(() => { const s = {}; s[key] = o; return s; });
+      }
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      this.setState(() => { const s = {}; s[dragKey] = null; return s; });
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  }
+
+  setPoint(id, v) {
+    this.setState((s) => {
+      const p = Object.assign({}, s.points);
+      for (const k of Object.keys(p)) if (p[k] === v) delete p[k];
+      if (s.points[id] === v) delete p[id]; else p[id] = v;
+      return { points: p };
+    });
+  }
+
+  setGuess(id, pid) {
+    this.setState((s) => {
+      const g = Object.assign({}, s.guesses);
+      for (const k of Object.keys(g)) if (g[k] === pid) delete g[k];
+      g[id] = pid;
+      return { guesses: g, open: null };
+    });
+  }
+
+  renderVals() {
+    const musicaRaw = [['Russo', 62], ['Rita', 54], ['Chico', 41], ['Bruno', 33], ['Sofia', 28], ['Luís', 21]];
+    const guessRaw = [['Chico', 9], ['Sofia', 6], ['Luís', 5], ['Rita', 3]];
+    const bar = (rows, max) => rows.map(([nick, v], i) => ({ pos: i + 1, nick, v, w: Math.round((100 * v) / max) + '%' }));
+    const pistaPal = [
+      ['var(--color-accent-400)', 'var(--color-accent-900)'],
+      ['var(--color-accent-2-300)', 'var(--color-accent-2-900)'],
+      ['var(--color-accent-2-700)', 'var(--color-accent-2-100)'],
+      ['var(--color-accent-2-800)', 'var(--color-accent-2-200)'],
+    ];
+
+    const n = this.state.order.length;
+    const byId = (id) => this.tracks.find((t) => t.id === id);
+    const pilha = this.state.order.map((id, i) => {
+      const t = byId(id);
+      const dragging = this.state.dragId === id;
+      return Object.assign({}, t, {
+        pts: n - i,
+        bg: dragging ? 'var(--color-accent-200)' : 'var(--color-neutral-100)',
+        sh: dragging ? 'var(--shadow-lg)' : 'var(--shadow-sm)',
+        onGrab: (e) => this.startDrag(e, id),
+      });
+    });
+
+    const nickOf = (pid) => (this.people.find((p) => p.id === pid) || {}).nick;
+    const used = new Set(Object.values(this.state.points));
+    const fichas = this.tracks.slice(0, 3).map((t) => ({
+      id: t.id, num: t.num, title: t.title + ' — ' + t.artist,
+      open: this.state.open === t.id,
+      guess: this.state.guesses[t.id] ? nickOf(this.state.guesses[t.id]) : '— escolher —',
+      onOpen: () => this.setState((s) => ({ open: s.open === t.id ? null : t.id })),
+      chips: [1, 2, 3, 4, 5].map((v) => {
+        const on = this.state.points[t.id] === v;
+        const taken = !on && used.has(v);
+        return {
+          v,
+          bg: on ? 'var(--color-accent)' : taken ? 'var(--color-neutral-200)' : 'transparent',
+          fg: on ? 'var(--color-bg)' : taken ? 'var(--color-neutral-500)' : 'var(--color-text)',
+          bd: on ? 'var(--color-accent)' : 'var(--color-divider)',
+          onPick: () => this.setPoint(t.id, v),
+        };
+      }),
+      people: this.people.map((p) => {
+        const on = this.state.guesses[t.id] === p.id;
+        const elsewhere = !on && Object.entries(this.state.guesses).some(([k, g]) => k !== t.id && g === p.id);
+        return {
+          nick: p.nick + (elsewhere ? ' · usado' : ''),
+          bg: on ? 'var(--color-accent-2-600)' : elsewhere ? 'var(--color-neutral-200)' : 'transparent',
+          fg: on ? 'var(--color-accent-2-100)' : elsewhere ? 'var(--color-neutral-500)' : 'var(--color-text)',
+          bd: on ? 'var(--color-accent-2-600)' : 'var(--color-divider)',
+          onPick: () => this.setGuess(t.id, p.id),
+        };
+      }),
+    }));
+
+    const revealData = [
+      { id: 't2', title: 'Bye Bye Bye — NSYNC', owner: 'Russo', pts: 30, conc: 0.82, badges: ['🛡️ Intocável', '♛ Venceu a jornada'] },
+      { id: 't4', title: 'Umbrella — Rihanna', owner: 'Rita', pts: 24, conc: 0.71, badges: ['🔥 Em Chamas'] },
+      { id: 't1', title: 'Barbie Girl — Aqua', owner: 'Sofia', pts: 17, conc: 0.34, badges: ['😈 Vilão'] },
+      { id: 't3', title: 'Ai se eu te pego — Michel Teló', owner: 'Bruno', pts: 9, conc: 0.12, badges: ['😈 Vilão', '🕰 Maior seca'] },
+    ];
+    const reveal = revealData.map((s) => {
+      const flipped = this.state.flipped.indexOf(s.id) >= 0;
+      return {
+        title: s.title, pts: s.pts, flipped,
+        face: flipped ? s.owner.slice(0, 2) : '?',
+        sub: flipped ? 'submetida por ' + s.owner : 'toca para desmascarar',
+        bg: flipped ? 'var(--color-bg)' : 'var(--color-neutral-200)',
+        avBg: flipped ? 'var(--color-accent-300)' : 'var(--color-neutral-400)',
+        avFg: flipped ? 'var(--color-accent-800)' : 'var(--color-neutral-100)',
+        conc: s.conc.toFixed(2), concW: Math.round(s.conc * 100) + '%',
+        badges: s.badges,
+        onFlip: () => this.setState((st) => ({ flipped: flipped ? st.flipped.filter((x) => x !== s.id) : st.flipped.concat([s.id]) })),
+      };
+    });
+
+    const accordion = (items, openId, key) => items.map((it) => {
+      const open = openId === it.id;
+      return {
+        n: it.n, t: it.t, body: it.body, open,
+        caret: open ? '–' : '+',
+        bg: open ? 'var(--color-surface)' : 'var(--color-neutral-100)',
+        onToggle: () => this.setState((s) => { const o = {}; o[key] = s[key] === it.id ? null : it.id; return o; }),
+      };
+    });
+
+    const nickOf4 = (pid) => (this.people.find((p) => p.id === pid) || {}).nick;
+    const g4 = this.state.guesses4 || {};
+    const order4 = this.state.order4 || ['t3', 't1', 't5', 't2', 't4'];
+    const n4 = order4.length;
+    const pilha4 = order4.map((id, i) => {
+      const t = this.tracks.find((x) => x.id === id);
+      const dragging = this.state.dragorder4 === id;
+      const open = (this.state.exp4 ?? 't3') === id;
+      return {
+        num: t.num, title: t.title, artist: t.artist, pts: n4 - i, open,
+        bg: dragging ? 'var(--color-accent-200)' : open ? 'var(--color-surface)' : 'var(--color-neutral-100)',
+        sh: dragging ? 'var(--shadow-lg)' : 'var(--shadow-sm)',
+        guess: g4[id] ? nickOf4(g4[id]) : 'adivinhar dono',
+        guessBg: g4[id] ? 'var(--color-accent-2-200)' : 'var(--color-neutral-200)',
+        guessFg: g4[id] ? 'var(--color-accent-2-900)' : 'var(--color-neutral-700)',
+        onGrab: (e) => this.startDrag(e, id, 'order4', this.ref4),
+        onGrab7: (e) => this.startDrag(e, id, 'order4', this.ref7),
+        onToggle: () => this.setState((s) => ({ exp4: s.exp4 === id ? null : id })),
+        people: this.people.map((p) => {
+          const on = g4[p.id] === p.id || g4[id] === p.id;
+          const elsewhere = !on && Object.keys(g4).some((k) => k !== id && g4[k] === p.id);
+          return {
+            nick: p.nick,
+            bg: on ? 'var(--color-accent-2-600)' : elsewhere ? 'var(--color-neutral-200)' : 'transparent',
+            fg: on ? 'var(--color-accent-2-100)' : elsewhere ? 'var(--color-neutral-500)' : 'var(--color-text)',
+            bd: on ? 'var(--color-accent-2-600)' : 'var(--color-divider)',
+            onPick: () => this.setState((s) => {
+              const g = Object.assign({}, s.guesses4 || {});
+              for (const k of Object.keys(g)) if (g[k] === p.id) delete g[k];
+              if ((s.guesses4 || {})[id] !== p.id) g[id] = p.id;
+              return { guesses4: g };
+            }),
+          };
+        }),
+      };
+    });
+
+    const order4b = this.state.order4b || ['t1', 't2', 't3', 't4', 't5'];
+    const pilha4b = order4b.map((id, i) => {
+      const t = this.tracks.find((x) => x.id === id);
+      const dragging = this.state.dragorder4b === id;
+      return {
+        num: t.num, title: t.title, artist: t.artist, pts: order4b.length - i,
+        bg: dragging ? 'var(--color-accent-200)' : 'var(--color-neutral-100)',
+        onGrab: (e) => this.startDrag(e, id, 'order4b', this.ref4b),
+      };
+    });
+    const step = this.state.step ?? 'ouvir';
+    const cursor = this.state.cursor ?? 0;
+    const atual = this.tracks[cursor];
+
+    const listaRaw = [
+      { ini: 'SO', av: 'var(--color-accent-300)', avFg: 'var(--color-accent-800)', name: 'Sons de Odivelas', line: 'Guilty Pleasure · falta o teu voto', time: '21:02', badge: '1', unread: true },
+      { ini: 'PC', av: 'var(--color-accent-2-300)', avFg: 'var(--color-accent-2-900)', name: 'Primos & Cunhados', line: 'A tua vez de lançar a Jornada 5', time: '19:44', badge: '!', unread: true },
+      { ini: 'BS', av: 'var(--color-accent-2-600)', avFg: 'var(--color-accent-2-100)', name: 'Batalha dos Sexos', line: 'Elas 84 – 71 Eles · nova jornada segunda', time: '18:10', badge: '', unread: false },
+      { ini: 'PT', av: 'var(--color-neutral-300)', avFg: 'var(--color-neutral-800)', name: 'Padel de terça', line: 'Venceu Chico · a seguir organiza Sofia', time: 'ter', badge: '', unread: false },
+      { ini: 'AL', av: 'var(--color-accent-400)', avFg: 'var(--color-accent-900)', name: 'Almoços de família', line: 'Rita: “isto é um crime musical” 😭', time: 'seg', badge: '', unread: false },
+      { ini: 'SP', av: 'var(--color-neutral-400)', avFg: 'var(--color-neutral-100)', name: 'Sala Aberta PT', line: '1 284 participantes · entra quando quiseres', time: 'dom', badge: '', unread: false },
+    ];
+    const lista = listaRaw.map((r) => Object.assign({}, r, {
+      nameW: r.unread ? '700' : '600',
+      lineC: r.unread ? 'var(--color-accent-800)' : 'var(--color-neutral-700)',
+      timeC: r.unread ? 'var(--color-accent-700)' : 'var(--color-neutral-600)',
+      badgeBg: r.badge ? 'var(--color-accent)' : 'transparent',
+      badgeFg: r.badge ? 'var(--color-bg)' : 'transparent',
+    }));
+    const salaNames = { 'Batalha dos Sexos': 1, 'Sala Aberta PT': 1 };
+    const filtro = this.state.filtro ?? 'tudo';
+    const listaFiltrada = lista.filter((r) => filtro === 'tudo' || (filtro === 'precisa' ? r.unread : !!salaNames[r.name]));
+    const chip = (id, label) => ({
+      label,
+      bg: filtro === id ? 'var(--color-accent)' : 'var(--color-neutral-200)',
+      fg: filtro === id ? 'var(--color-bg)' : 'var(--color-neutral-700)',
+      onPick: () => this.setState({ filtro: id }),
+    });
+    const filtros = [chip('tudo', 'Tudo'), chip('precisa', 'Precisa de ti · 2'), chip('salas', 'Salas')];
+    const modo = this.state.viewMode ?? 'lista';
+    const segOn = { bg: 'var(--color-accent)', fg: 'var(--color-bg)' };
+    const segOff = { bg: 'transparent', fg: 'var(--color-neutral-700)' };
+
+    const grupos = [
+      { chip: 'Jornada 3 · votação', live: true, name: 'Sons de Odivelas', title: 'Guilty Pleasure', sub: 'Falta o teu voto e as tuas adivinhações.', cta: 'Votar & adivinhar →', members: '6 membros · és o dono', bd: 'var(--color-accent)', bg: 'var(--color-accent-100)' },
+      { chip: 'a tua vez', live: true, name: 'Primos & Cunhados', title: 'Primos & Cunhados', sub: 'Último vencedor: Rita. Lança o próximo tema.', cta: 'Criar Jornada 5 →', members: '8 membros', bd: 'var(--color-accent-2-500)', bg: 'var(--color-accent-2-100)' },
+      { chip: 'Jornada 7 · resultados', live: false, name: 'Padel de terça', title: 'A Pior Música de Sempre', sub: 'Venceu Chico · a seguir organiza Sofia.', cta: 'Ver resultados →', members: '5 membros', bd: 'var(--color-divider)', bg: 'var(--color-neutral-100)' },
+    ];
+    const salas = [
+      { name: 'Batalha dos Sexos', sub: '412 participantes · já estás dentro', cta: 'abrir →', joined: true },
+      { name: 'Sala Aberta PT', sub: '1 284 participantes', cta: 'entrar →', joined: false },
+    ];
+
+    const ac5 = !!this.state.accepted5;
+    const doc = this.state.docTab ?? 'regras';
+    const st7 = this.state.step7 ?? 'ouvir';
+    return {
+      ref7: this.ref7,
+      passo7Ouvir: st7 === 'ouvir', passo7Ordenar: st7 === 'ordenar',
+      seg7OuvirBg: st7 === 'ouvir' ? 'var(--color-accent)' : 'transparent',
+      seg7OuvirFg: st7 === 'ouvir' ? 'var(--color-bg)' : 'var(--color-neutral-700)',
+      seg7OrdBg: st7 === 'ordenar' ? 'var(--color-accent)' : 'transparent',
+      seg7OrdFg: st7 === 'ordenar' ? 'var(--color-bg)' : 'var(--color-neutral-700)',
+      on7Ouvir: () => this.setState({ step7: 'ouvir' }),
+      on7Ordenar: () => this.setState({ step7: 'ordenar' }),
+      docRegras: doc === 'regras', docTermos: doc === 'termos',
+      tabRegrasBg: doc === 'regras' ? 'var(--color-accent)' : 'transparent',
+      tabRegrasFg: doc === 'regras' ? 'var(--color-bg)' : 'var(--color-neutral-700)',
+      tabTermosBg: doc === 'termos' ? 'var(--color-accent)' : 'transparent',
+      tabTermosFg: doc === 'termos' ? 'var(--color-bg)' : 'var(--color-neutral-700)',
+      onDocRegras: () => this.setState({ docTab: 'regras' }),
+      onDocTermos: () => this.setState({ docTab: 'termos' }),
+      grupos, salas, lista, listaFiltrada, filtros,
+      gruposFiltrados: filtro === 'precisa' ? grupos.slice(0, 2) : filtro === 'salas' ? [] : grupos,
+      regrasTitulos: this.regras.map((r) => ({ n: r.n, t: r.t })),
+      aceito5Bg: ac5 ? 'var(--color-accent-2-600)' : 'transparent',
+      aceito5Fg: ac5 ? 'var(--color-accent-2-100)' : 'transparent',
+      aceito5BtnBg: ac5 ? 'var(--color-accent)' : 'var(--color-neutral-300)',
+      aceito5BtnFg: ac5 ? 'var(--color-bg)' : 'var(--color-neutral-600)',
+      onAceitar5: () => this.setState((s) => ({ accepted5: !s.accepted5 })),
+      pilha4, pilha4b, ref4: this.ref4, ref4b: this.ref4b,
+      passoOuvir: step === 'ouvir', passoOrdenar: step === 'ordenar',
+      onOuvir: () => this.setState({ step: 'ouvir' }),
+      onOrdenar: () => this.setState({ step: 'ordenar' }),
+      atualNum: '#0' + atual.num, atualTitle: atual.title, atualArtist: atual.artist,
+      contador: (cursor + 1) + ' de ' + this.tracks.length,
+      onPrev: () => this.setState((s) => ({ cursor: Math.max(0, (s.cursor ?? 0) - 1) })),
+      onNext: () => this.setState((s) => ({ cursor: Math.min(this.tracks.length - 1, (s.cursor ?? 0) + 1) })),
+      segOuvirBg: step === 'ouvir' ? 'var(--color-accent)' : 'transparent',
+      segOuvirFg: step === 'ouvir' ? 'var(--color-bg)' : 'var(--color-neutral-700)',
+      segOrdBg: step === 'ordenar' ? 'var(--color-accent)' : 'transparent',
+      segOrdFg: step === 'ordenar' ? 'var(--color-bg)' : 'var(--color-neutral-700)',
+      modoLista: modo === 'lista',
+      modoCartoes: modo === 'cartoes',
+      segListaBg: (modo === 'lista' ? segOn : segOff).bg,
+      segListaFg: (modo === 'lista' ? segOn : segOff).fg,
+      segCartoesBg: (modo === 'cartoes' ? segOn : segOff).bg,
+      segCartoesFg: (modo === 'cartoes' ? segOn : segOff).fg,
+      onLista: () => this.setState({ viewMode: 'lista' }),
+      onCartoes: () => this.setState({ viewMode: 'cartoes' }),
+      regras: accordion(this.regras, this.state.openRule, 'openRule'),
+      termos: accordion(this.termos, this.state.openTerm, 'openTerm'),
+      aceito: this.state.accepted,
+      aceitoBg: this.state.accepted ? 'var(--color-accent-2-600)' : 'transparent',
+      aceitoFg: this.state.accepted ? 'var(--color-accent-2-100)' : 'transparent',
+      aceitoBtnBg: this.state.accepted ? 'var(--color-accent)' : 'var(--color-neutral-300)',
+      aceitoBtnFg: this.state.accepted ? 'var(--color-bg)' : 'var(--color-neutral-600)',
+      onAceitar: () => this.setState((s) => ({ accepted: !s.accepted })),
+      groupName: this.props.groupName ?? 'Sons de Odivelas',
+      roundTheme: this.props.roundTheme ?? 'Guilty Pleasure',
+      musica: bar(musicaRaw, 62),
+      adivinhas: bar(guessRaw, 9),
+      pista: bar(musicaRaw.slice(0, 4), 62).map((r, i) => Object.assign(r, { bg: pistaPal[i][0], fg: pistaPal[i][1] })),
+      pilha, listRef: this.listRef, fichas, reveal,
+      usados: used.size + '/5',
+      progresso: 'Pontua as 5 músicas que não são tuas · ' + used.size + ' atribuídos',
+    };
+  }
+}
+</script>
+</body>
+</html>
